@@ -1,106 +1,46 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exercício HTML + JS</title>
-    <!-- Usando Tailwind CSS para deixar bonito rápido -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Estilos adicionais para as mensagens */
-        .mensagem-sucesso {
-            background-color: #d1fae5; /* Verde claro */
-            border: 1px solid #10b981; /* Borda verde */
-            color: #065f46; /* Texto verde escuro */
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 5px;
-            display: block; /* Garante que aparece */
-        }
-
-        .mensagem-erro {
-            background-color: #fee2e2; /* Vermelho claro */
-            border: 1px solid #ef4444; /* Borda vermelha */
-            color: #991b1b; /* Texto vermelho escuro */
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 5px;
-            display: block;
-        }
-    </style>
+    <title>Calculadora de médias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
 </head>
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
-
-    <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
-        <h1 class="text-2xl font-bold mb-6 text-gray-800 text-center">Comparador de Números</h1>
-        
-        <form id="form-comparar" class="space-y-4">
-            <!-- Campo A -->
-            <div>
-                <label for="campoA" class="block text-sm font-medium text-gray-700">Campo A (Número menor)</label>
-                <input 
-                    type="number" 
-                    id="campoA" 
-                    required
-                    placeholder="Digite o primeiro número"
-                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                >
-            </div>
-
-            <!-- Campo B -->
-            <div>
-                <label for="campoB" class="block text-sm font-medium text-gray-700">Campo B (Deve ser maior que A)</label>
-                <input 
-                    type="number" 
-                    id="campoB" 
-                    required
-                    placeholder="Digite o segundo número"
-                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                >
-            </div>
-
-            <!-- Botão -->
-            <button 
-                type="submit" 
-                class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 transition duration-300 font-bold"
-            >
-                Verificar
-            </button>
-        </form>
-
-        <!-- Local onde a mensagem vai aparecer -->
-        <div id="mensagem-resultado" class="hidden mt-4 text-center font-medium"></div>
-    </div>
-
-    <script>
-        const form = document.getElementById('form-comparar');
-        const campoA = document.getElementById('campoA');
-        const campoB = document.getElementById('campoB');
-        const divMensagem = document.getElementById('mensagem-resultado');
-
-        // Adiciona o evento de "submit" (quando clica no botão)
-        form.addEventListener('submit', function(e) {
-            // Importante: Previne que a página recarregue
-            e.preventDefault();
-
-            // Pega os valores e converte para Número
-            const valorA = Number(campoA.value);
-            const valorB = Number(campoB.value);
-
-            // Validação
-            if (valorB > valorA) {
-                // Caso VÁLIDO (Positivo)
-                divMensagem.innerText = `Sucesso! O número B (${valorB}) é maior que o A (${valorA}).`;
-                divMensagem.className = "mensagem-sucesso"; // Aplica estilo verde
-            } else {
-                // Caso INVÁLIDO (Negativo)
-                divMensagem.innerText = `Erro! O número B (${valorB}) precisa ser maior que o A (${valorA}).`;
-                divMensagem.className = "mensagem-erro"; // Aplica estilo vermelho
-            }
-
-            // Garante que a mensagem fique visível (removemos a classe 'hidden' do tailwind se ela existisse no css puro, mas aqui redefinimos o className acima, então funciona)
-            divMensagem.style.display = 'block';
-        });
-    </script>
+<body>
+<div class="container">
+        <header>
+        <img src="img/logo.png" alt="capelo e diploma">
+        <h1>calculadora de médias</h1>
+    </header>
+    <form id="form-atividade">
+        <input type="text" id="nome-atividade" required placeholder="Nome da atividade"/>
+        <input type="number" id="nota-atividade" required placeholder="Nota da atividade" min="0" max="10"/>
+        <button type="submit">Adicionar +</button>
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>
+                    Nome da atividade
+                </th>
+                <th>Nota da atividade</th>
+                <th>Aprovado?</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Média final</td>
+                <td id="media-final-valor">---</td>
+                <td id="media-final-resultado">---</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+<script src="main.js"></script>
 </body>
 </html>
